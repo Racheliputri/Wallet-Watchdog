@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Local environment secrets
+.env
+
+# Runtime data files (keep committed examples)
+data/*
+!data/examples/

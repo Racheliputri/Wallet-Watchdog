@@ -1,0 +1,16 @@
+{
+  "name": "wallet-watchdog",
+  "version": "0.1.0",
+  "description": "Autonomous Solana wallet monitor powered by CoinGecko data",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "watch": "node src/run.js",
+    "demo": "node src/run.js --demo",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "license": "MIT"
+}

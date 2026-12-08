@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Watchdog — Solana wallet monitor</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  header { background: #1e293b; padding: 20px 24px; border-bottom: 3px solid #14b8a6; }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  header p { margin: 4px 0 0; color: #94a3b8; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; }
+  .card h2 { margin-top: 0; font-size: 1.1rem; color: #5eead4; }
+  #status { color: #94a3b8; }
+  #alerts li.warning { color: #fbbf24; }
+  #alerts li.important { color: #f87171; font-weight: 600; }
+  #alerts li.info { color: #7dd3fc; }
+  #brief-list { list-style: none; padding: 0; }
+  #brief-list li { margin: 4px 0; }
+  #brief-list a { color: #5eead4; cursor: pointer; text-decoration: underline; }
+  #brief-content table { border-collapse: collapse; width: 100%; margin: 12px 0; table-layout: fixed; }
+  #brief-content th, #brief-content td { border: 1px solid #475569; padding: 6px 10px; text-align: left; overflow-wrap: anywhere; }
+  #brief-content th { background: #0f172a; }
+  #brief-content code { background: #0f172a; padding: 1px 5px; border-radius: 4px; }
+  #brief-content a { color: #5eead4; }
+  footer { text-align: center; color: #64748b; padding: 16px; font-size: 0.85rem; }
+  .empty { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🐕 Wallet Watchdog</h1>
+  <p>Autonomous Solana wallet monitor — daily briefs grounded in live CoinGecko data.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Status</h2>
+    <p id="status">Loading…</p>
+    <ul id="alerts"></ul>
+  </div>
+  <div class="card">
+    <h2>Latest brief</h2>
+    <div id="brief-content"><p class="empty">No briefs yet. Run <code>npm run watch</code> or <code>npm run demo</code> to generate one.</p></div>
+  </div>
+  <div class="card">
+    <h2>Brief archive</h2>
+    <ul id="brief-list"><li class="empty">Loading…</li></ul>
+  </div>
+</main>
+<footer>Data by CoinGecko API · Wallet Watchdog — CoinGecko x Superteam Earn Long Tail Hackathon</footer>
+<script>
+async function loadBrief(filename) {
+  const res = await fetch('/api/briefs/' + encodeURIComponent(filename));
+  if (!res.ok) return;
+  const data = await res.json();
+  document.getElementById('brief-content').innerHTML = data.html;
+}
+
+async function init() {
+  try {
+    const res = await fetch('/api/state');
+    const data = await res.json();
+    const briefs = data.briefs || [];
+    const alerts = data.alerts || [];
+    document.getElementById('status').textContent =
+      briefs.length + ' brief(s) · ' + alerts.length + ' alert(s) recorded';
+    const alertsEl = document.getElementById('alerts');
+    if (alerts.length === 0) {
+      alertsEl.innerHTML = '<li class="empty">No alerts yet.</li>';
+    } else {
+      alertsEl.innerHTML = alerts.slice(-10).reverse().map((a) =>
+        '<li class="' + (a.severity || 'info') + '">' + (a.message || a.type) + '</li>'
+      ).join('');
+    }
+    const listEl = document.getElementById('brief-list');
+    if (briefs.length === 0) {
+      listEl.innerHTML = '<li class="empty">No briefs yet.</li>';
+    } else {
+      listEl.innerHTML = briefs.map((b) =>
+        '<li><a data-file="' + b.filename + '">' + b.date + ' — ' + b.walletShort + '</a></li>'
+      ).join('');
+      listEl.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => loadBrief(a.dataset.file)));
+      await loadBrief(briefs[0].filename);
+    }
+  } catch (err) {
+    document.getElementById('status').textContent = 'Could not load state: ' + err.message;
+  }
+}
+init();
+</script>
+</body>
+</html>

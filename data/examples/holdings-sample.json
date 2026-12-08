@@ -1,0 +1,31 @@
+{
+  "_sample": true,
+  "note": "SAMPLE — example format only, not a real wallet",
+  "wallet": "Demo1111111111111111111111111111111111111111",
+  "holdings": [
+    {
+      "symbol": "SOL",
+      "name": "Solana",
+      "mint": "So11111111111111111111111111111111111111112",
+      "coinId": "solana",
+      "decimals": 9,
+      "amount": 12.5
+    },
+    {
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "coinId": "usd-coin",
+      "decimals": 6,
+      "amount": 850
+    },
+    {
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "coinId": "jupiter-exchange-solana",
+      "decimals": 6,
+      "amount": 420
+    }
+  ]
+}
