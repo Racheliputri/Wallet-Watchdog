@@ -1,60 +1,65 @@
-<!-- SAMPLE OUTPUT — generated in demo mode from the sample holdings fixture (data/examples/holdings-sample.json). Not a real wallet. -->
 # Wallet Watchdog Brief — Demo...1111
 
 - **Wallet:** `Demo1111111111111111111111111111111111111111`
 - **Date (WIB):** 2026-12-08 (UTC+7)
-- **Generated at:** 2026-12-08T09:28:33.566Z (16:28:33 WIB)
+- **Generated at:** 2026-12-08T10:26:18.647Z (17:26:18 WIB)
 
 ## Portfolio Summary
 
-- **Total Value (USD):** $1,688.44
-- **24h Change vs Previous Snapshot:** +$1.51 (+0.09%) since 2026-12-08T09:27:07.617Z
+- **Total Value (USD):** $1,682.43
+- **24h Change vs Previous Snapshot:** -$6.01 (-0.36%) since 2026-12-08T09:28:33.566Z
 
 | Token | Amount | Price (USD) | 24h Change | Value (USD) | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
-| USDC | 850 | $1.00 | -0.01% | $849.75 | `holdings-sample.json + /simple/price` |
-| SOL | 12.5 | $60.31 | -3.75% | $753.88 | `holdings-sample.json + /simple/price` |
-| JUP | 420 | $0.20 | -5.20% | $84.81 | `holdings-sample.json + /simple/price` |
+| USDC | 850 | $1.00 | -0.02% | $849.72 | `holdings-sample.json + /simple/price` |
+| SOL | 12.5 | $59.88 | -4.17% | $748.50 | `holdings-sample.json + /simple/price` |
+| JUP | 420 | $0.20 | -5.65% | $84.21 | `holdings-sample.json + /simple/price` |
 
 ## PnL
 
-PnL unavailable — needs CoinGecko Analyst key
-
-Reason: Endpoint /onchain/wallets/Demo1111111111111111111111111111111111111111/pnl?networks=solana requires a CoinGecko Analyst/Pro API key (running in keyless mode)
+- **Realized PnL:** unavailable
+- **Unrealized PnL:** unavailable
+- **Source:** `/onchain/wallets/Demo1111111111111111111111111111111111111111/pnl?networks=solana`
 
 ## Movers & Alerts
 
-No alerts triggered in this run.
+- **[INFO]** `news_match` **SOL**: News for SOL: "Solana businesses get a path to quantum-resistant signing with Altitude" (2026-12-08T10:26:18.647Z)
+- **[INFO]** `news_match` **USDC**: News for USDC: "Investigator Darcy: Cooperating with Police Probe into Solv's Freezing of User's 50 BTC, No Direct Link Found Between the Funds and Solv Hacker" (2026-12-08T10:26:18.647Z)
 
 ## News Linked to Holdings
 
-News unavailable — Endpoint /news?per_page=20 requires a CoinGecko Analyst/Pro API key (running in keyless mode)
+- **[Solana businesses get a path to quantum-resistant signing with Altitude](https://crypto.news/solana-businesses-get-a-path-to-quantum-resistant-signing-with-altitude/)** — Unknown outlet | Published: unavailable | Holding: **SOL** | Price change since headline: unavailable
+- **[Investigator Darcy: Cooperating with Police Probe into Solv's Freezing of User's 50 BTC, No Direct Link Found Between the Funds and Solv Hacker](https://www.panewslab.com/en/articles/01a25501-e9d6-7203-9287-3cdf05095229)** — Unknown outlet | Published: unavailable | Holding: **USDC** | Price change since headline: unavailable
 
-Insights unavailable — Endpoint /insights?per_page=20 requires a CoinGecko Analyst/Pro API key (running in keyless mode)
+### Market Insights
+
+- KR1 Deploys 1,000 ETH and 10 BTC to Yield Basis
+- Solv Protocol's Frozen 50 BTC Not Directly Linked to July Hack
+- Solana Migration and ZetaLabs Launch, ZETA surges 139%
+- Casper Demos Quantum-Safe ML-DSA Keys on DevNet
+- WINkLink Beta Off-Chain Reporting reduces costs, WIN surges 14%
 
 ## Market Context
 
-- **Global Market Cap:** $1,741,400,622,020.46
-- **Global 24h Change:** -4.20%
-- **BTC Dominance:** 55.38%
-- **Top 3 Gainers / Losers:** unavailable (Endpoint /coins/top_gainers_losers?vs_currency=usd&duration=24h&top_coins=1000 requires a CoinGecko Analyst/Pro API key (running in keyless mode))
+- **Global Market Cap:** $1,734,387,065,956.87
+- **Global 24h Change:** -4.15%
+- **BTC Dominance:** 55.24%
+- **Top 3 Gainers (24h):** ZETA ($0.09, +134.87%); EDEN ($0.06, +66.27%); WOJAK ($0.04, +55.29%)
+- **Top 3 Losers (24h):** AZTEC ($0.01, -27.05%); POWER ($0.13, -26.12%); NES ($0.13, -24.00%)
 
 ## Data Gaps
 
-- `/onchain/wallets/Demo1111111111111111111111111111111111111111/pnl?networks=solana`: unavailable — Endpoint /onchain/wallets/Demo1111111111111111111111111111111111111111/pnl?networks=solana requires a CoinGecko Analyst/Pro API key (running in keyless mode)
-- `/coins/top_gainers_losers?vs_currency=usd&duration=24h&top_coins=1000`: unavailable — Endpoint /coins/top_gainers_losers?vs_currency=usd&duration=24h&top_coins=1000 requires a CoinGecko Analyst/Pro API key (running in keyless mode)
-- `/news?per_page=20`: unavailable — Endpoint /news?per_page=20 requires a CoinGecko Analyst/Pro API key (running in keyless mode)
-- `/insights?per_page=20`: unavailable — Endpoint /insights?per_page=20 requires a CoinGecko Analyst/Pro API key (running in keyless mode)
+None — all configured sources responded.
 
 ## Sources
 
-- `fixture:data/examples/holdings-sample.json` — fetchedAt: 2026-12-08T09:28:33.563Z (ok)
-- `/onchain/wallets/Demo1111111111111111111111111111111111111111/pnl?networks=solana` — fetchedAt: not fetched (unavailable: Endpoint /onchain/wallets/Demo1111111111111111111111111111111111111111/pnl?networks=solana requires a CoinGecko Analyst/Pro API key (running in keyless mode))
-- `/simple/price?ids=solana,usd-coin,jupiter-exchange-solana&vs_currencies=usd&include_24hr_change=true&include_market_cap=true` — fetchedAt: 2026-12-08T09:28:34.172Z (ok)
-- `/global` — fetchedAt: 2026-12-08T09:28:49.097Z (ok)
-- `/coins/top_gainers_losers?vs_currency=usd&duration=24h&top_coins=1000` — fetchedAt: not fetched (unavailable: Endpoint /coins/top_gainers_losers?vs_currency=usd&duration=24h&top_coins=1000 requires a CoinGecko Analyst/Pro API key (running in keyless mode))
-- `/news?per_page=20` — fetchedAt: not fetched (unavailable: Endpoint /news?per_page=20 requires a CoinGecko Analyst/Pro API key (running in keyless mode))
-- `/insights?per_page=20` — fetchedAt: not fetched (unavailable: Endpoint /insights?per_page=20 requires a CoinGecko Analyst/Pro API key (running in keyless mode))
+- `fixture:data/examples/holdings-sample.json` — fetchedAt: 2026-12-08T10:26:18.641Z (ok)
+- `/onchain/wallets/Demo1111111111111111111111111111111111111111/pnl?networks=solana` — fetchedAt: 2026-12-08T10:26:19.412Z (ok)
+- `/simple/price?ids=solana,usd-coin,jupiter-exchange-solana&vs_currencies=usd&include_24hr_change=true&include_market_cap=true` — fetchedAt: 2026-12-08T10:26:19.827Z (ok)
+- `/global` — fetchedAt: 2026-12-08T10:26:20.798Z (ok)
+- `/coins/top_gainers_losers?vs_currency=usd&duration=24h&top_coins=1000` — fetchedAt: 2026-12-08T10:26:21.863Z (ok)
+- `/news?per_page=20` — fetchedAt: 2026-12-08T10:26:22.811Z (ok)
+- `/insights?per_page=20` — fetchedAt: 2026-12-08T10:26:23.903Z (ok)
 
 ---
 
